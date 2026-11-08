@@ -1,1156 +1,540 @@
 <!DOCTYPE html>
+<!-- saved from url=(0047)https://reyzer2112.github.io/Xotira-Chiroqlari/ -->
 <html lang="uz">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReyZer Portfolio</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Xotira Chiroqlari | REYZER</title>
+  <style>
+    /* CSS QISMI - KUCHAYTIRILGAN ANIMATSIYALAR */
+    :root {
+      --accent: #f1c40f;
+      /* Oltin/Neon sariq */
+      --bg-dark: #000;
+      --pad-active-filter: brightness(2.5) scale(1.05);
+      /* Kuchliroq chaqnash */
+      --transition-fast: 0.1s ease-in-out;
+      --transition-slow: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      /* Koptoksimon harakat */
+    }
 
-  <!-- 
-  - font awesome icons
-    -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
-    integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/ReyZer.jpg" type="image/x-icon">
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* ORQA FON OLDINGIDEK QAQTARILDI */
+      background: radial-gradient(circle at center, #222 0%, #000 70%);
+      color: #f5f5f5;
+      overflow: hidden;
+    }
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
+    .game {
+      background: #111;
+      border-radius: 20px;
+      padding: 1rem;
+      /* Sig'ishi uchun biroz kamaytirildi */
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+      text-align: center;
+      width: 95%;
+      max-width: 340px;
+      /* Ekranga to'liq sig'ishi uchun optimallashtirildi */
+      position: relative;
+      border: 2px solid #333;
+      transition: transform 0.2s ease;
+    }
 
-  <!--
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    h1 {
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #eee;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      /* Masofa optimallashtirildi */
+      margin-bottom: 1rem;
+      aspect-ratio: 1 / 1;
+    }
+
+    .pad {
+      border-radius: 18px;
+      cursor: pointer;
+      /* ANIMATSIYA KUCHAYTIRILDI */
+      transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    /* Klaviatura harflari faqat desktopda */
+    @media (hover: hover) and (pointer: fine) {
+      .pad::after {
+        content: attr(data-key);
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 0.8rem;
+        opacity: 0.5;
+        color: white;
+        font-weight: bold;
+      }
+
+      .keyboard-hint {
+        display: block !important;
+      }
+    }
+
+    #green {
+      background: #0a7f3f;
+      border: 2px solid #0f9d58;
+    }
+
+    #red {
+      background: #b31217;
+      border: 2px solid #db4437;
+    }
+
+    #yellow {
+      background: #c9a100;
+      border: 2px solid #f4b400;
+    }
+
+    #blue {
+      background: #005b96;
+      border: 2px solid #4285f4;
+    }
+
+    /* CHAQNASH EFFEKTI KUCHAYTIRILDI */
+    .pad.active {
+      filter: var(--pad-active-filter);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.8);
+      z-index: 10;
+      /* Ustiga chiqishi uchun */
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .display-group {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .display {
+      background: #000;
+      border-radius: 10px;
+      padding: 0.5rem;
+      flex: 1;
+      border: 1px solid #222;
+    }
+
+    .display .label {
+      display: block;
+      font-size: 0.6rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #count,
+    #high-score {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    #count {
+      color: #0f0;
+      text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+
+    #high-score {
+      color: var(--accent);
+      text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 0.8rem 0.4rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all var(--transition-fast);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    #start {
+      background: #1b5e20;
+      border-bottom: 4px solid #145214;
+    }
+
+    #start:hover {
+      background: #1e6b24;
+    }
+
+    #reset {
+      background: #b71c1c;
+      border-bottom: 4px solid #8e1414;
+    }
+
+    #reset:hover {
+      background: #d32f2f;
+    }
+
+    #settings-btn {
+      background: #333;
+      border-bottom: 4px solid #222;
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    #settings-btn:hover {
+      background: #444;
+    }
+
+    .message {
+      margin-top: 0.8rem;
+      min-height: 1.2em;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: bold;
+      text-shadow: 0 0 5px rgba(241, 196, 15, 0.5);
+    }
+
+    hr {
+      margin: 10px auto;
+      border: 0;
+      border-top: 2px solid #222;
+      width: 90%;
+    }
+
+    .keyboard-hint {
+      display: none;
+      font-size: 0.7rem;
+      color: #555;
+    }
+
+    /* SOZLAMALAR MODAL - KUCHAYTIRILGAN DESIGN VA ANIMATSIYA */
+    .modal {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1rem;
+      border-radius: 20px;
+      z-index: 100;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.3s ease-out;
+      /* Ochilish animatsiyasi */
+    }
+
+    .modal.show {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* YARATUVCHI BO'LIMI KUCHAYTIRILDI */
+    .creator-section h3 {
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .creator-info {
+      font-size: 0.85rem;
+      color: #ccc;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .creator-info b {
+      color: var(--accent);
+      font-size: 1.4rem;
+      /* REYZER nomi kattalashtirildi */
+      text-shadow: 0 0 20px var(--accent);
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    input[type="color"] {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* 6 TA IJTIMOIY TARMOQ VA KUCHLI ANIMATSIYA */
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 15px 0;
+      justify-items: center;
+    }
+
+    .social-links a img {
+      width: 38px;
+      height: 38px;
+      transition: all var(--transition-slow);
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.8));
+    }
+
+    .social-links a:hover img {
+      transform: scale(1.3) rotate(360deg);
+      filter: drop-shadow(0 0 15px var(--accent));
+    }
+
+    .close-btn {
+      background: var(--accent);
+      color: #000;
+      width: 100%;
+      margin-top: 10px;
+      border-bottom: 4px solid #b7950b;
+      padding: 0.6rem;
+    }
+  </style>
 </head>
 
 <body>
 
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/avatar-1.png" alt="Richard hanrick" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Roziqov Zohirshox">Roziqov Zohirshox</h1>
-
-          <p class="title">Dasturchi</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Elektron pochta</p>
-
-              <a href="mailto:r.zohirshox2112@gmail.com" class="contact-link">r.zohirshox2112@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Telefon</p>
-
-              <a href="tel:+12133522795" class="contact-link">+998 95-464-20-12</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Tug'ilgan sana</p>
-
-              <time datetime="1982-06-23">Mart 02, 2012</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Joylashuv</p>
-
-              <address>Jizzax, O‘zbekiston</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://t.me/ReyZer2112" class="social-link" target="_blank">
-              <i class="fa-brands fa-telegram"></i>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.instagram.com/reyzer2112" class="social-link" target="_blank">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.youtube.com/@ReyZer2112" class="social-link" target="_blank">
-              <ion-icon name="logo-youtube"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.roblox.com/users/11746345524/profile" class="social-link" target="_blank">
-              <ion-icon name="game-controller-outline"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.snapchat.com/add/reyzer2112?share_id=Ha5ktm0sdkc&locale=ru-RU" class="social-link"
-              target="_blank">
-              <ion-icon name="logo-snapchat"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://discord.gg/reyzer2112" class="social-link" target="_blank">
-              <ion-icon name="logo-discord"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>Men haqimda</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Loyihalar</button>
-          </li>
-
-          <!--<li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
-          </li>-->
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
-      </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="men haqimda">
-
-        <header>
-          <h2 class="h2 article-title">Men Haqimda</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            Salom! Men Zohirshox (ReyZer) — gamer va dasturchi. Eng sevimli o‘yinlarim Minecraft va Roblox, ularning
-            ichida yangi dunyolar qurish va o‘yinlar yaratishni yoqtiraman.
-          </p>
-
-          <p>
-            Bundan tashqari, men mobilografman — ya’ni telefon orqali sifatli videolar suratga olaman va montaj qilaman.
-            Shuningdek, video editor sifatida o‘yinlardan va hayotdan olgan lahzalarni chiroyli qilib tahrirlayman.
-          </p>
-
-          <p>
-            Shuningdek, men veb-sahifalar bilan ham shug‘ullanaman va o‘yinlardan olgan ilhomimni dizayn hamda kodlash
-            jarayonida ishlataman. Mening maqsadim — o‘yinlarda ham, real hayotdagi loyihalarda ham ijodiy bo‘lish va
-            yangi narsalarni yaratish.
-          </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-
-          <h3 class="h3 service-title">Men nima qilaman.</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Veb-dizayn</h4>
-
-                <p class="service-item-text">
-                  Professional darajada tayyorlangan eng zamonaviy va sifatli dizaynlar tayyorlayman.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Veb development</h4>
-
-                <p class="service-item-text">
-                  Professional darajada saytlarni yuqori sifatli ishlab chiqaman.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Mobil ilovalar</h4>
-
-                <p class="service-item-text">
-                  iOS va Android uchun ilovalarni professional ishlab chiqaman.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Fotosurat</h4>
-
-                <p class="service-item-text">
-                  Men har qanday toifadagi yuqori sifatli fotosuratlarni professional darajada tayyorlayman.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Mijozlar</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/my-avatar.png" alt="Daniel lewis" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>
-                  Jasur Karimov <br> (Tadbirkor)
-                </h4>
-
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Zohirshox web dizayn va sayt tayyorlashda juda iqtidorli. Men shaxsan undan o‘zimning biznesim uchun
-                    veb sayt buyurtma qilganman va u buni juda professional darajada amalga oshirdi.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-2.png" alt="Jessica miller" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Nilufar Raxmatova (Loyihachi)</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    ReyZer bilan ishlash juda yoqimli bo‘ldi. U nafaqat tez va sifatli ishladi, balki dizaynga ham
-                    alohida e’tibor berdi. Web sayt kerak bo‘lsa, albatta undan buyurtma berishni maslahat beraman.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-3.png" alt="Emily evans" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Dildora Qosimova (Restoran egasi)</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    Zohirshox juda kreativ va ishiga mehr qo‘yadigan dasturchi. U tayyorlagan saytlar nafaqat chiroyli,
-                    balki juda qulay ham. Men ham undan restoran uchun sayt buyurtma qilganman va juda mamnunman.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-4.png" alt="Henry william" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>
-                  Shaxzod Rasulov <br> (Bloger)
-                </h4>
-
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    ReyZer sayt yasashda zo‘r mutaxassis. Men o‘z blogim uchun undan sayt tayyorlashni so‘radim,
-                    natijada hamma narsasi professional chiqdi. Juda tavsiya qilaman.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2 March, 2026">2 Mart, 2026</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-
-          <h3 class="h3 clients-title">Klientlar</h3>
-
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-6-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Ta'lim</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">5-sonli maktab</h4>
-
-              <span>2018 — 2020</span>
-
-              <p class="timeline-text">
-                Boshlang‘ich ta’limni shu maktabda oldim va darsdan tashqari turli tadbirlarda faol qatnashdim.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">2-sonli maktab</h4>
-
-              <span>2020 — 2029</span>
-
-              <p class="timeline-text">
-                Ushbu maktabdagi ta'limimni yakunladim. O‘qish yillari davomida nafaqat bilim oldim, balki <b> geyming,
-                  mobilografiya, veb developer, video montaj</b> va o‘yin ishlab chiqish kabi raqamli sohalarni ham
-                puxta egalladim.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Tajriba</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Minecraft Gamer</h4>
-
-              <span>2020 — Hozirgacha</span>
-
-              <p class="timeline-text">
-                Minecraft o‘yinini 2020-yildan beri o‘ynayman. Kreativ loyihalar, xaritalar va inshootlar qurishda
-                tajriba to‘plaganman.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Roblox Gamer & Game Developer</h4>
-
-              <span>2022 — Hozirgacha</span>
-
-              <p class="timeline-text">
-                Roblox o‘yinini 2022-yildan beri o‘ynayman va unda o‘zimning kichik o‘yin loyihalarimni ishlab
-                chiqyapman.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Mobilograf & Video Editor</h4>
-
-              <span>2024 — Hozirgacha</span>
-
-              <p class="timeline-text">
-                Mobilografiya va video montaj bilan shug‘ullanaman. O‘yin videolari va ijodiy kontentlarni professional
-                tarzda suratga olib, tahrir qilaman.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Mening ko‘nikmalarim</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Web design</h5>
-                <data value="90">90%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Graphic design</h5>
-                <data value="60">60%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 60%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Branding</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">WordPress</h5>
-                <data value="50">50%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="loyihalar">
-
-        <header>
-          <h2 class="h2 article-title">Loyihalar</h2>
-        </header>
-
-        <section class="projects">
-
-          <!-- Filter tugmalar -->
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>Barchasi</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Veb dizayn</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Ilovalar</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Veb ishlab chiqish</button>
-            </li>
-
-          </ul>
-
-          <!-- Select box -->
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-select-value>Kategoriyani tanlang</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>Hammasi</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Veb dizayn</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Ilovalar</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Veb ishlab chiqish</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <!-- Loyihalar ro‘yxati -->
-          <ul class="project-list">
-
-            <li class="project-item active" data-filter-item data-category="veb ishlab chiqish">
-              <a href="https://reyzer2112.github.io/2048-Oyini/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/2048 o'yini.jpg" alt="brawlhalla" loading="lazy">
-                </figure>
-                <h3 class="project-title">2048-O'yini</h3>
-                <p class="project-category">Veb ishlab chiqish</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb ishlab chiqish">
-              <a href="https://reyzer2112.github.io/Wordle-Uzbekcha/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Wordle.jpg" alt="dsm" loading="lazy">
-                </figure>
-                <h3 class="project-title">Wordle-O'zbekcha</h3>
-                <p class="project-category">Veb ishlab chiqish</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb ishlab chiqish">
-              <a href="https://reyzer2112.github.io/Necha-kun-qoldi/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Necha vaqt qoldi.jpg" alt="metaspark" loading="lazy">
-                </figure>
-                <h3 class="project-title">Necha vaqt qoldi</h3>
-                <p class="project-category">Veb ishlab chiqish</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb dizayn">
-              <a href="https://reyzer2112.github.io/Xotira-Chiroqlari/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Xotira-Chiroqlari.png" alt="fundo" loading="lazy">
-                </figure>
-                <h3 class="project-title">Xotira-Chiroqlari</h3>
-                <p class="project-category">Veb dizayn</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb dizayn">
-              <a href="https://reyzer2112.github.io/ReyZer-Kubik-Rubik/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/ReyZerKub.jpg" alt="finance" loading="lazy">
-                </figure>
-                <h3 class="project-title">ReyZer-Kub</h3>
-                <p class="project-category">Veb dizayn</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb dizayn">
-              <a href="https://reyzer2112.github.io/Tayoqli-Qahramon">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Tayoqli-qahramon.jpg" alt="orizon" loading="lazy">
-                </figure>
-                <h3 class="project-title">Tayoqli-qahramon</h3>
-                <p class="project-category">Veb dizayn</p>
-              </a>
-            </li>
-
-
-            <li class="project-item active" data-filter-item data-category="veb ishlab chiqish">
-              <a href="https://reyzer2112.github.io/FlappyBird/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Flappy Bird.jpg" alt="summary" loading="lazy">
-                </figure>
-                <h3 class="project-title">Flappy-Bird</h3>
-                <p class="project-category">Veb ishlab chiqish</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb ishlab chiqish">
-              <a href="https://reyzer2112.github.io/Tower-Blocks/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Tower Blocks.jpg" alt="task manager" loading="lazy">
-                </figure>
-                <h3 class="project-title">Tower-Blocks</h3>
-                <p class="project-category">Veb ishlab chiqish</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="veb dizayn">
-              <a href="https://reyzer2112.github.io/Aqldan-Ozgan-Haydovchi/">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/AQLDAN OZGAN HAYDOVCHI.jpg" alt="arrival" loading="lazy">
-                </figure>
-                <h3 class="project-title">Aqldan-Ozgan-Haydovchi</h3>
-                <p class="project-category">veb dizayn</p>
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-      <!--
-        - #BLOG
-      -->
-
-      <!-- <article class="blog" data-page="blog">
-
-        <header>
-          <h2 class="h2 article-title">Blog</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-1.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design conferences in 2022</h3>
-
-                  <p class="blog-text">
-                    Veritatis et quasi architecto beatae vitae dicta sunt, explicabo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/ReyZer.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Best fonts every designer</h3>
-
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #80</h3>
-
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">UI interactions of the week</h3>
-
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="The forgotten art of spacing" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The forgotten art of spacing</h3>
-
-                  <p class="blog-text">
-                    Maxime placeat, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #79</h3>
-
-                  <p class="blog-text">
-                    Optio cumque nihil impedit uo minus quod maxime placeat, velit esse cillum.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Joylashuv</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d237.81319524924575!2d67.85646577454013!3d40.15891856527692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDDCsDA5JzMyLjYiTiA2N8KwNTEnMjMuNyJF!5e0!3m2!1sru!2s!4v1756041613022!5m2!1sru!2s"
-              width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>"
-            width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Aloqa shakli</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="To'liq ism" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="E-pochta manzili" required
-                data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Xabaringiz" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Xabar yuborish</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
+  <div class="game" id="gameWindow">
+    <h1>Xotira Chiroqlari</h1>
+
+    <div class="board">
+      <div class="pad" id="green" data-key="Q"></div>
+      <div class="pad" id="red" data-key="W"></div>
+      <div class="pad" id="yellow" data-key="A"></div>
+      <div class="pad" id="blue" data-key="S"></div>
     </div>
 
-  </main>
+    <div class="controls">
+      <div class="display-group">
+        <div class="display">
+          <span class="label">Ochko</span>
+          <span id="count">--</span>
+        </div>
+        <div class="display">
+          <span class="label">Rekord</span>
+          <span id="high-score">00</span>
+        </div>
+      </div>
 
-  <script src="./assets/js/script.js"></script>
+      <div class="btn-row">
+        <button id="start">Boshlash</button>
+        <button id="reset">Tozalash</button>
+        <button id="settings-btn">⚙️ Sozlamalar</button>
+      </div>
+    </div>
 
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <div id="message" class="message">Tugmani bosing</div>
+    <hr>
+    <div class="keyboard-hint">Kompyuterda: Q, W, A, S</div>
+
+    <div id="settings-modal" class="modal show">
+      <h3>Ranglar</h3>
+
+      <div class="setting-item">
+        <span style="font-size: 0.9rem; font-weight: bold;">Yuqori-chap</span>
+        <input type="color" id="color-0" value="#0a7f3f">
+      </div>
+      <div class="setting-item">
+        <span style="font-size: 0.9rem; font-weight: bold;">Yuqori-o'ng</span>
+        <input type="color" id="color-1" value="#b31217">
+      </div>
+      <div class="setting-item">
+        <span style="font-size: 0.9rem; font-weight: bold;">Pastki-chap</span>
+        <input type="color" id="color-2" value="#c9a100">
+      </div>
+      <div class="setting-item">
+        <span style="font-size: 0.9rem; font-weight: bold;">Pastki-o'ng</span>
+        <input type="color" id="color-3" value="#005b96">
+      </div>
+
+      <hr style="width: 100%; border-top: 2px solid #333;">
+
+      <div class="creator-section">
+        <h3>⚡ YARATUVCHI:</h3>
+        <p class="creator-info"><b>REYZER</b><br>v3.0 Ultra Edition</p>
+      </div>
+
+      <div class="social-links">
+
+        <a href="https://t.me/ReyZer2112" target="_blank"><img src="Xotira Chiroqlari-Telegram.png" alt="Telegram"></a>
+
+        <a href="https://instagram.com/reyzer2112" target="_blank"><img src="Xotira Chiroqlari-Instagram.png"
+            alt="Instagram"></a>
+
+        <a href="https://www.youtube.com/@ReyZer2112" target="_blank"><img src="Xotira Chiroqlari-YouTube.png"
+            alt="YouTube"></a>
+
+        <a href="https://www.roblox.com/users/11746345524/profile" target="_blank"><img
+            src="Xotira Chiroqlari-Roblox.png" alt="Roblox"></a>
+
+        <a href="https://www.snapchat.com/add/reyzer2112" target="_blank"><img src="Xotira Chiroqlari-Snapchat.png"
+            alt="Snapchat"></a>
+
+
+        <a href="https://discord.com/invite/reyzer2112" target="_blank"><img src="Xotira Chiroqlari-Discord.png"
+            alt="Discord"></a>
+      </div>
+
+      <button id="reset-colors-btn"
+        style="background: #444; border-bottom: 3px solid #222; margin-top: 5px; font-size: 0.7rem; width: 100%;">
+        ♻️ Ranglarni tiklash
+      </button>
+
+      <button class="close-btn" id="close-settings">Yopish</button>
+    </div>
+  </div>
+
+  <script>
+    /* JAVASCRIPT QISMI - O'YIN LOGIKASI VA EFFEKTLAR */
+    const pads = [document.getElementById("green"), document.getElementById("red"), document.getElementById("yellow"), document.getElementById("blue")];
+    const startBtn = document.getElementById("start"), resetBtn = document.getElementById("reset"), settingsBtn = document.getElementById("settings-btn"), settingsModal = document.getElementById("settings-modal"), closeSettings = document.getElementById("close-settings"), countDisplay = document.getElementById("count"), highScoreDisplay = document.getElementById("high-score"), messageEl = document.getElementById("message"), gameWindow = document.getElementById("gameWindow");
+    const resetColorsBtn = document.getElementById("reset-colors-btn");
+    const defaultColors = ["#0a7f3f", "#b31217", "#c9a100", "#005b96"];
+
+    const sounds = [
+      new Audio("https://cdn.freecodecamp.org/curriculum/take-home-projects/memory-light-game/sound-1.mp3"),
+      new Audio("https://cdn.freecodecamp.org/curriculum/take-home-projects/memory-light-game/sound-2.mp3"),
+      new Audio("https://cdn.freecodecamp.org/curriculum/take-home-projects/memory-light-game/sound-3.mp3"),
+      new Audio("https://cdn.freecodecamp.org/curriculum/take-home-projects/memory-light-game/sound-4.mp3")
+    ];
+
+    let sequence = [], userIndex = 0, isPlayingBack = false, gameOn = false, highScore = localStorage.getItem("memScore") || 0;
+    highScoreDisplay.textContent = highScore.toString().padStart(2, '0');
+
+    settingsBtn.onclick = () => { settingsModal.classList.add("show"); };
+    closeSettings.onclick = () => { settingsModal.classList.remove("show"); };
+
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`color-${i}`).oninput = (e) => { pads[i].style.backgroundColor = e.target.value; };
+    }
+
+    startBtn.onclick = () => { if (!gameOn) { gameOn = true; sequence = []; addStep(); playSequence(); } };
+    resetBtn.onclick = () => {
+      gameOn = false; sequence = []; countDisplay.textContent = "--"; messageEl.textContent = "Tozalandi.";
+      gameWindow.style.transform = 'none';
+    };
+
+    const keyMap = { 'q': 0, 'w': 1, 'a': 2, 's': 3, 'Q': 0, 'W': 1, 'A': 2, 'S': 3 };
+    window.onkeydown = (e) => { if (keyMap[e.key] !== undefined) handlePadClick(keyMap[e.key]); };
+    pads.forEach((pad, index) => pad.onclick = () => handlePadClick(index));
+
+    function addStep() {
+      sequence.push(Math.floor(Math.random() * 4));
+      let len = sequence.length;
+      countDisplay.textContent = len.toString().padStart(2, '0');
+      if (len > highScore) { highScore = len; localStorage.setItem("memScore", highScore); highScoreDisplay.textContent = highScore.toString().padStart(2, '0'); }
+    }
+
+    function playSequence() {
+      isPlayingBack = true; userIndex = 0; let i = 0;
+      messageEl.textContent = "Kuzating...";
+      let interval = setInterval(() => {
+        if (i >= sequence.length) { clearInterval(interval); isPlayingBack = false; messageEl.textContent = "Sizning navbatingiz!"; return; }
+        flash(sequence[i]); i++;
+      }, 600);
+    }
+
+    function flash(idx) {
+      pads[idx].classList.add("active");
+      sounds[idx].currentTime = 0; sounds[idx].play().catch(() => { });
+      setTimeout(() => pads[idx].classList.remove("active"), 350);
+    }
+
+    function handlePadClick(idx) {
+      if (!gameOn || isPlayingBack) return;
+      flash(idx);
+      if (idx === sequence[userIndex]) {
+        userIndex++;
+        if (userIndex === sequence.length) {
+          isPlayingBack = true; messageEl.textContent = "To'g'ri!";
+          setTimeout(() => { addStep(); playSequence(); }, 800);
+        }
+      } else {
+        messageEl.textContent = "Xato!";
+        countDisplay.textContent = "!!";
+        isPlayingBack = true;
+        gameWindow.style.transform = 'translateX(10px)';
+        setTimeout(() => gameWindow.style.transform = 'translateX(-10px)', 50);
+        setTimeout(() => gameWindow.style.transform = 'translateX(0)', 100);
+        setTimeout(() => { userIndex = 0; playSequence(); }, 1200);
+      }
+    }
+
+    // Ranglarni asliga qaytarish buyrug'i
+    resetColorsBtn.onclick = () => {
+      defaultColors.forEach((color, i) => {
+        pads[i].style.backgroundColor = color;
+        document.getElementById(`color-${i}`).value = color;
+      });
+      messageEl.textContent = "Ranglar tiklandi!";
+    };
+
+  </script>
+
 
 </body>
 
